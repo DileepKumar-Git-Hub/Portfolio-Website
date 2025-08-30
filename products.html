@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products | Portfolio</title>
+  <style>
+    /* ---------- GLOBAL RESET ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #e5fa27;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+   
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: white;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ffd700;
+    }
+
+    /* ---------- HERO TITLE ---------- */
+    .products-hero {
+      padding-top: 100px;
+      text-align: center;
+    }
+
+    .products-hero h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    /* ---------- SEARCH & FILTER ---------- */
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      padding: 20px;
+      flex-wrap: wrap;
+    }
+
+    .controls input,
+    .controls select {
+      padding: 10px 14px;
+      border: 1px solid #e50303;
+      border-radius: 6px;
+      outline: none;
+      font-size: 15px;
+      transition: 0.2s ease;
+    }
+
+    .controls input:focus,
+    .controls select:focus {
+      border-color: #2575fc;
+      box-shadow: 0 0 5px rgba(37, 117, 252, 0.3);
+    }
+
+    /* ---------- PRODUCTS GRID ---------- */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 20px auto 40px;
+      padding: 0 20px;
+      justify-content: center;
+    }
+
+    /* Center a single product nicely */
+    .products:has(.product-card:only-child) {
+      grid-template-columns: 300px;
+      justify-content: center;
+    }
+
+    /* ---------- PRODUCT CARD ---------- */
+    .product-card {
+      background: #02f5ed;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-align: center;
+    }
+
+    .product-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .product-card h3 {
+      font-size: 18px;
+      color: #1d04ff;
+      margin-bottom: 5px;
+    }
+
+    .price {
+      color: #ff4d00;
+      font-size: 16px;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .rating {
+      color: #ffa703;
+      margin-bottom: 5px;
+    }
+
+    .category {
+      font-size: 13px;
+      color: #666;
+    }
+
+   
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 20px;
+      }
+
+      .products-hero h1 {
+        font-size: 24px;
+      }
+
+      .product-card img {
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">My Portfolio</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="todo.html">To-Do</a></li>
+      <li><a href="products.html" style="color:#ffd700;">Products</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="products-hero">
+    <h1>🛍️ Product Listing</h1>
+
+    <!-- Search & Filters -->
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search products..." />
+      <select id="categoryFilter">
+        <option value="all">All Categories</option>
+        <option value="electronics">Electronics</option>
+        <option value="fashion">Fashion</option>
+        <option value="accessories">Accessories</option>
+      </select>
+      <select id="sortFilter">
+        <option value="default">Sort By</option>
+        <option value="low-high">Price: Low → High</option>
+        <option value="high-low">Price: High → Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="products" id="productContainer"></div>
+  </section>
+
+  <script>
+    const products = [
+      { id: 1, name: "Smartphone X", price: 499, rating: 4.5, category: "electronics", image: "Smartphone.webp" },
+      { id: 2, name: "Wireless Earbuds", price: 99, rating: 4.2, category: "electronics", image: "earbuds.webp" },
+      { id: 3, name: "Casual Sneakers", price: 59, rating: 4.1, category: "fashion", image: "sneakers.webp" },
+      { id: 4, name: "Smart Watch", price: 149, rating: 4.6, category: "electronics", image: "smart.webp" },
+      { id: 5, name: "Leather Wallet", price: 25, rating: 4.0, category: "accessories", image: "wallet.webp" },
+      { id: 6, name: "Gaming Headset", price: 79, rating: 4.3, category: "electronics", image: "head.webp" },
+      { id: 7, name: "Denim Jacket", price: 89, rating: 4.4, category: "fashion", image: "jacket.webp" },
+      { id: 8, name: "Sunglasses", price: 35, rating: 4.2, category: "accessories", image: "glass.webp" },
+    ];
+
+    const productContainer = document.getElementById("productContainer");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const sortFilter = document.getElementById("sortFilter");
+
+    function displayProducts(items) {
+      productContainer.innerHTML = "";
+      if (items.length === 0) {
+        productContainer.innerHTML = `<p style="grid-column:1/-1;text-align:center;font-size:16px;">No products found</p>`;
+        return;
+      }
+
+      items.forEach((product) => {
+        const card = document.createElement("div");
+        card.classList.add("product-card");
+        card.innerHTML = `
+          <img src="${product.image}" alt="${product.name}" />
+          <h3>${product.name}</h3>
+          <div class="price">$${product.price}</div>
+          <div class="rating">⭐ ${product.rating}</div>
+          <div class="category">${product.category}</div>
+        `;
+        productContainer.appendChild(card);
+      });
+    }
+
+    function filterAndSortProducts() {
+      let filtered = products.filter((p) =>
+        p.name.toLowerCase().includes(searchInput.value.toLowerCase())
+      );
+
+      const category = categoryFilter.value;
+      if (category !== "all") {
+        filtered = filtered.filter((p) => p.category === category);
+      }
+
+      const sortValue = sortFilter.value;
+      if (sortValue === "low-high") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortValue === "high-low") {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortValue === "rating") {
+        filtered.sort((a, b) => b.rating - a.rating);
+      }
+
+      displayProducts(filtered);
+    }
+
+    searchInput.addEventListener("input", filterAndSortProducts);
+    categoryFilter.addEventListener("change", filterAndSortProducts);
+    sortFilter.addEventListener("change", filterAndSortProducts);
+
+    // Initialize page
+    displayProducts(products);
+  </script>
+</body>
+</html>

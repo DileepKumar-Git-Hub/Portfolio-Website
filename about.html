@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Portfolio</title>
+  <style>
+    /* ----------- GLOBAL STYLES ----------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #e5fa27;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ----------- NAVBAR ----------- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: white;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ffd700;
+    }
+
+    /* ----------- HERO SECTION ----------- */
+    .about-hero {
+      padding: 140px 20px 40px;
+      text-align: center;
+      background: linear-gradient(135deg, #f4014e, #2575fc);
+      color: white;
+    }
+
+    .about-hero h1 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .about-hero p {
+      font-size: 18px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    /* ----------- ABOUT SECTION ----------- */
+    .about-section {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 100%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      display: block;
+      margin: auto;
+    }
+
+    .about-content h2 {
+      font-size: 28px;
+      color: #ff0000;
+      margin-bottom: 10px;
+    }
+
+    .about-content p {
+      font-size: 16px;
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+
+    /* ----------- SKILLS SECTION ----------- */
+    .skills {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .skills h2 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #fc2525;
+    }
+
+    .skill {
+      margin-bottom: 15px;
+    }
+
+    .skill-name {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .progress {
+      background: #23e2ff;
+      height: 12px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 12px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #74ff03, #fc2525);
+    }
+
+    /* ----------- EDUCATION TIMELINE ----------- */
+    .education {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .education h2 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #fc2525;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+      border-left: 3px solid #380dd3;
+    }
+
+    .timeline-item {
+      margin-bottom: 20px;
+    }
+
+    .timeline-item h3 {
+      font-size: 18px;
+      margin-bottom: 5px;
+      color: #1d11cb;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      font-size: 15px;
+      color: #555;
+    }
+
+    /* ----------- FOOTER ----------- */
+    footer {
+      background: #f70000;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 50px;
+    }
+
+    /* ----------- RESPONSIVE ----------- */
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 20px;
+      }
+
+      .about-hero h1 {
+        font-size: 28px;
+      }
+
+      .about-hero p {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">My Portfolio</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" style="color:#ffd700;">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="todo.html">To-Do</a></li>
+      <li><a href="products.html">Products</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="about-hero">
+    <h1>About Me</h1>
+    <p>A passionate CSM student specializing in AI & Machine Learning.</p>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about-section">
+    <div class="about-image">
+      <img src="profile.jpg" alt="Profile Image">
+    </div>
+    <div class="about-content">
+      <h2>Hi, I'm Dileep</h2>
+      <p>
+        I am a 3rd-year Computer Science student specializing in AI & Machine Learning.  
+        I enjoy solving real-world problems, building innovative projects, and exploring cutting-edge technologies.  
+        My goal is to secure a role where I can contribute to impactful software development and AI solutions.
+      </p>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section class="skills">
+    <h2>Skills</h2>
+    <div class="skill">
+      <div class="skill-name">HTML / CSS</div>
+      <div class="progress"><div class="progress-bar" style="width: 97%;"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">JavaScript</div>
+      <div class="progress"><div class="progress-bar" style="width: 85%;"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">Python</div>
+      <div class="progress"><div class="progress-bar" style="width: 95%;"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">C++</div>
+      <div class="progress"><div class="progress-bar" style="width: 90%;"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">Java</div>
+      <div class="progress"><div class="progress-bar" style="width: 89%;"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">Machine Learning</div>
+      <div class="progress"><div class="progress-bar" style="width: 75%;"></div></div>
+    </div>
+  </section>
+
+  <!-- EDUCATION SECTION -->
+  <section class="education">
+    <h2>Education</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>B.Tech in Computer Science (AIML)</h3>
+        <p>Holy Mary Institute of Technology and Science • 2023 - Present</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Intermediate (MPC)</h3>
+        <p>Narayana Junior College • 2021 - 2023</p>
+      </div>
+ 
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>ABOUT ME</p>
+  </footer>
+</body>
+</html>

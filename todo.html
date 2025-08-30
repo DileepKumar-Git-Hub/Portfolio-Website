@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List | Portfolio</title>
+  <style>
+    /* -------- GLOBAL STYLES -------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #e5fa27;
+      color: #222;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* -------- NAVBAR -------- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      font-weight: 500;
+      padding: 8px 0;
+      border-radius: 6px;
+      transition: color 0.3s ease, background 0.3s ease;
+    }
+
+    /* Remove the white boxes */
+    nav ul li a:hover {
+      color: #ffd700;
+      background: none;
+    }
+
+    nav ul li a.active {
+      color: #ffd700;
+    }
+
+    /* -------- HERO SECTION -------- */
+    .todo-hero {
+      padding: 140px 20px 40px;
+      text-align: center;
+      background: linear-gradient(135deg, #f4014e, #2575fc);
+      color: white;
+    }
+
+    .todo-hero h1 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .todo-hero p {
+      font-size: 18px;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    /* -------- TO-DO CONTAINER -------- */
+    .todo-container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: rgb(5, 255, 251);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .todo-container h2 {
+      text-align: center;
+      color: #2575fc;
+      margin-bottom: 20px;
+    }
+
+    .todo-input-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    #task-input {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    #add-task {
+      padding: 12px 18px;
+      background: #2575fc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    #add-task:hover {
+      background: #6a11cb;
+    }
+
+    /* -------- TASK LIST -------- */
+    ul {
+      list-style: none;
+    }
+
+    li:hover {
+      transform: scale(1.02);
+    }
+
+    li.completed {
+      text-decoration: line-through;
+      color: #999;
+      background: #6914c9;
+    }
+
+    .delete-btn {
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .delete-btn:hover {
+      background: #e60000;
+    }
+
+    /* -------- FOOTER -------- */
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    /* -------- RESPONSIVE -------- */
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 20px;
+      }
+
+      .todo-hero h1 {
+        font-size: 28px;
+      }
+
+      .todo-hero p {
+        font-size: 15px;
+      }
+
+      .todo-container {
+        margin: 20px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">My Portfolio</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="todo.html" class="active">To-Do</a></li>
+      <li><a href="products.html">Products</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="todo-hero">
+    <h1>To-Do List</h1>
+    <p>Organize your tasks and boost your productivity with this simple to-do manager.</p>
+  </section>
+
+  <!-- TO-DO LIST CONTAINER -->
+  <div class="todo-container">
+    <h2>Manage Your Tasks</h2>
+    <div class="todo-input-container">
+      <input type="text" id="task-input" placeholder="Enter your task..." />
+      <button id="add-task">Add</button>
+    </div>
+    <ul id="task-list"></ul>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>TO-DO LIST</p>
+  </footer>
+
+  <script>
+    const taskInput = document.getElementById("task-input");
+    const addTaskBtn = document.getElementById("add-task");
+    const taskList = document.getElementById("task-list");
+
+    // Load tasks from local storage when page loads
+    document.addEventListener("DOMContentLoaded", loadTasks);
+
+    // Add task button click
+    addTaskBtn.addEventListener("click", addTask);
+
+    // Press Enter to add task
+    taskInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        addTask();
+      }
+    });
+
+    function addTask() {
+      const taskText = taskInput.value.trim();
+      if (taskText === "") return;
+
+      const task = { text: taskText, completed: false };
+      createTaskElement(task);
+
+      saveTask(task);
+      taskInput.value = "";
+    }
+
+    function createTaskElement(task) {
+      const li = document.createElement("li");
+      li.textContent = task.text;
+
+      if (task.completed) {
+        li.classList.add("completed");
+      }
+
+      li.addEventListener("click", () => {
+        li.classList.toggle("completed");
+        toggleTaskCompletion(task.text);
+      });
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "Delete";
+      deleteBtn.classList.add("delete-btn");
+
+      deleteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        li.remove();
+        deleteTask(task.text);
+      });
+
+      li.appendChild(deleteBtn);
+      taskList.appendChild(li);
+    }
+
+    function saveTask(task) {
+      let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      tasks.push(task);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function loadTasks() {
+      let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      tasks.forEach(createTaskElement);
+    }
+
+    function deleteTask(taskText) {
+      let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      tasks = tasks.filter(task => task.text !== taskText);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function toggleTaskCompletion(taskText) {
+      let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      tasks = tasks.map(task =>
+        task.text === taskText ? { ...task, completed: !task.completed } : task
+      );
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+  </script>
+</body>
+
+</html>

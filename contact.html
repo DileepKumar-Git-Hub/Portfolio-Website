@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Portfolio</title>
+  <style>
+    /* ----------- GLOBAL STYLES ----------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #e5fa27;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ----------- NAVBAR ----------- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: white;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ffd700;
+    }
+
+    /* ----------- HERO SECTION ----------- */
+    .contact-hero {
+      padding: 140px 20px 40px;
+      text-align: center;
+      background: linear-gradient(135deg, #f4014e, #2575fc);
+      color: white;
+    }
+
+    .contact-hero h1 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .contact-hero p {
+      font-size: 18px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    /* ----------- CONTACT FORM ----------- */
+    .contact-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 30px;
+      background: rgb(33, 221, 224);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      border-radius: 15px;
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .contact-form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 12px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #2575fc;
+    }
+
+    .contact-form button {
+      padding: 12px;
+      background: #1900fe;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      background: #1b5edc;
+    }
+
+    /* ----------- CONTACT INFO ----------- */
+    .contact-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .contact-info h3 {
+      color: #2575fc;
+      margin-bottom: 5px;
+    }
+
+    .contact-info p {
+      font-size: 15px;
+      color: #555;
+    }
+
+    /* ----------- SOCIAL LINKS ----------- */
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .social-links a {
+      width: 35px;
+      height: 35px;
+      background: #fc259b;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      transition: background 0.3s ease, transform 0.3s ease;
+      font-size: 18px;
+    }
+
+    .social-links a:hover {
+      background: #1b5edc;
+      transform: scale(1.1);
+    }
+   
+
+.social-links {
+    margin-top: 12px;
+}
+
+.social-links a img {
+    width: 32px;
+    height: 32px;
+    margin: 0 10px;
+    border-radius: 50%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: white;
+    padding: 5px;
+}
+
+.social-links a img:hover {
+    transform: scale(1.2);
+    box-shadow: 0 4px 10px rgba(0, 191, 255, 0.5);
+}
+
+
+    /* ----------- FOOTER ----------- */
+    footer {
+      background: #fd0101;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 50px;
+    }
+
+    /* ----------- RESPONSIVE ----------- */
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 20px;
+      }
+
+      .contact-container {
+        flex-direction: column;
+      }
+
+      .contact-hero h1 {
+        font-size: 28px;
+      }
+
+      .contact-hero p {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">My Portfolio</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html" style="color:#ffd700;">Contact</a></li>
+      <li><a href="todo.html">To-Do</a></li>
+      <li><a href="products.html">Products</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="contact-hero">
+    <h1>Contact Me</h1>
+    <p>Have a question or want to work together? Feel free to get in touch.</p>
+  </section>
+
+  <!-- CONTACT CONTAINER -->
+  <section class="contact-container">
+    <!-- Contact Form -->
+    <div class="contact-form">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <input type="text" placeholder="Subject" required />
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="contact-info">
+      <h3>Email</h3>
+      <p>dornaladileepkumar9090909090@gmail.com</p>
+      <h3>Phone</h3>
+      <p>+91 9542 774865</p>
+      <h3>Address</h3>
+      <p>Hyderabad, Telangana, India</p>
+      <div class="social-links">
+    <a href="https://github.com/DileepKumar-Git-Hub" target="_blank">
+      <img src="github.webp" alt="GitHub" />
+    </a>
+    <a href="https://www.linkedin.com/in/dileep-kumar-dornala-a5a221248?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">
+      <img src="link.webp" alt="LinkedIn" />
+    </a>
+    <a href="https://www.instagram.com/dillumonstar5969?igsh=OWhiZzVrbWM0OXZl" target="_blank">
+      <img src="insta.webp" alt="Instagram" />
+    </a>
+    <a href="https://www.facebook.com/monsterdileepkumar.dornala?mibextid=rS40aB7S9Ucbxw6v" target="_blank">
+      <img src="face.webp" alt="Facebook" />
+    </a>
+  </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>CONTACT ME</p>
+  </footer>
+</body>
+</html>
